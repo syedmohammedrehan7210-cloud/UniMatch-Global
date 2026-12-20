@@ -26,3 +26,9 @@ create table if not exists public.course_facts (
 alter table public.institutions enable row level security;
 alter table public.course_candidates enable row level security;
 alter table public.course_facts enable row level security;
+
+-- Index foreign keys for efficient research and evidence lookups.
+create index if not exists course_candidates_institution_id_idx on public.course_candidates(institution_id);
+create index if not exists course_facts_candidate_id_idx on public.course_facts(candidate_id);
+-- The pilot is private until we intentionally design a verified publishing API.
+revoke all on table public.institutions, public.course_candidates, public.course_facts from anon, authenticated, public;
