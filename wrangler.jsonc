@@ -1,0 +1,7 @@
+{
+  "name": "unimatch-global",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": "./web"
+  }
+}
